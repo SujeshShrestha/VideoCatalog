@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Video Catalog";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-center mb-4">Video Catalog</h1>
+        </div>
+    </div>
+
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="catalog-tab" data-bs-toggle="tab" data-bs-target="#catalog" type="button" role="tab" aria-controls="catalog" aria-selected="true">
+                        Video
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload" type="button" role="tab" aria-controls="upload" aria-selected="false">
+                        Upload
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="mainTabsContent">
+        <!-- Catalog Tab -->
+        <div class="tab-pane fade show active" id="catalog" role="tabpanel" aria-labelledby="catalog-tab">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card video-catalog-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Select a video from the table to start playback</h5>
+                        </div>
+                        <div class="card-body">
+
+
+                            <!-- Video Player -->
+                            <div class="video-player-container mb-4">
+                                <video id="mainVideoPlayer" controls class="w-100">
+                                    <source src="" type="video/mp4">
+
+                                </video>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Video Table -->
+            <div id="catalogContent">
+                <div class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading videos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div class="tab-pane fade" id="upload" role="tabpanel" aria-labelledby="upload-tab">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Choose MP4 files to upload to the Video Catalogue</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="uploadForms" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    @* <input type="file"
+                                           class="form-control custom-file-input"
+                                           id="videoFiles"
+                                           name="files"
+                                           accept="video/mp4"
+                                           multiple
+                                           required> *@
+
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input type="file" class="form-control custom-file-input" id="videoFiles" name="files" accept="video/mp4"
+                                                   multiple
+                                                   required>
+                                        </div>
+                                       
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <button type="submit" class="btn btn-primary" id="uploadBtn">Upload Videos</button>
+                                    <div class="spinner-border spinner-border-sm ms-2 d-none" id="uploadSpinner" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <!-- Upload Status -->
+                            <div id="uploadStatus" class="mt-3"></div>
+
+                            <!-- Progress Bar -->
+                            <div class="progress mt-3 d-none" id="uploadProgress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/video-catalog.js"></script>
+}
